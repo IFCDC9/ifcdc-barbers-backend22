@@ -6,6 +6,19 @@ import { createPayPalOrder, capturePayPalOrder } from "../services/paypalService
 
 const router = express.Router()
 
+router.get("/", (req, res) => {
+  res.json({
+    service: "bookings",
+    status: "ok",
+    message: "Use POST endpoints under /api/bookings.",
+    endpoints: [
+      { method: "POST", path: "/api/bookings/book" },
+      { method: "POST", path: "/api/bookings/create-paypal-order" },
+      { method: "POST", path: "/api/bookings/capture-paypal-order" },
+    ],
+  })
+})
+
 async function markBookingPaid(bookingId, orderId, captureId, paymentPayload) {
   const payload = JSON.stringify(paymentPayload || {})
 
@@ -15,8 +28,7 @@ async function markBookingPaid(bookingId, orderId, captureId, paymentPayload) {
         UPDATE bookings
         SET payment_status = 'paid',
             payment_provider = 'paypal',
-        console.log("💰 Payment confirmed for booking:", bookingId)
-        return res.json({ success: true })
+            paypal_order_id = $2,
             paypal_capture_id = $3,
             paid_at = NOW(),
             payment_payload = $4::jsonb

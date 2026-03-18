@@ -1,4 +1,4 @@
-import WebSocket from "ws"
+import WebSocket, { WebSocketServer } from "ws"
 import { SHOP_CONTEXT } from "./shopContext.js"
 
 const OPENAI_REALTIME_MODEL = process.env.OPENAI_REALTIME_MODEL || "gpt-4o-realtime-preview"
@@ -28,7 +28,7 @@ const buildSystemPrompt = () => {
 }
 
 export const attachTwilioRealtimeBridge = ({ server, path = "/api/voice/media-stream" }) => {
-  const wss = new WebSocket.Server({ noServer: true })
+  const wss = new WebSocketServer({ noServer: true })
 
   server.on("upgrade", (request, socket, head) => {
     const requestUrl = new URL(request.url, "http://localhost")

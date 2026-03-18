@@ -92,6 +92,27 @@ io.on("connection", (socket) => {
    API ROUTES
 ========================================== */
 
+app.get(["/api", "/api/"], (req, res) => {
+  res.json({
+    service: "ifcdc-barbers-backend",
+    status: "ok",
+    endpoints: [
+      "/api/dashboard",
+      "/api/queue",
+      "/api/barber-status",
+      "/api/bookings",
+      "/api/appointments",
+      "/api/paypal",
+      "/api/earnings",
+      "/api/tips",
+      "/api/wait-time",
+      "/api/test",
+      "/api/admin",
+      "/api/voice"
+    ]
+  })
+})
+
 app.use("/api/dashboard", dashboardRoutes)
 app.use("/api/queue", queueRoutes)
 app.use("/api/barber-status", barberStatusRoutes)
@@ -149,7 +170,7 @@ server.listen(PORT, () => {
 server.on("error", (error) => {
   if (error.code === "EADDRINUSE") {
     console.error(`❌ Port ${PORT} is already in use.`)
-    console.error("Run: lsof -ti:3000 | xargs kill -9")
+    console.error("Stop the process using that port, then retry (or use `npm run dev`, which tries to free port 3000 automatically).")
     process.exit(1)
   }
 
